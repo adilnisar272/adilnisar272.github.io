@@ -1469,10 +1469,11 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
           </div>
         </div>
 
-        <form class="form" id="form" action="#" method="POST">
+        <form class="form" id="form" action="https://formsubmit.co/adil.nisar272@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New portfolio enquiry">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://adilnisar272.github.io/?sent=1">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
                   <input type="hidden" name="_replyto" value="">
           <div class="row2">
@@ -1824,6 +1825,13 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
   })();
 
   var form=document.getElementById('form'), formNote=document.getElementById('form-note');
+
+  // Show a confirmation if FormSubmit redirected back here (no-JS fallback path).
+  if(/[?&]sent=1\b/.test(location.search)){
+    formNote.textContent='Thanks. Your request has been sent. I will reply to the email you entered.';
+    if(history.replaceState) history.replaceState(null,'',location.pathname+location.hash);
+  }
+
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var button=form.querySelector('button[type="submit"]');
@@ -1831,22 +1839,23 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
     var visitor=form.querySelector('[name="email"]').value.trim();
     if(!visitor){formNote.textContent='Add your email so I can reply.';return}
     replyTo.value=visitor;
-    var inbox=['adil.nisar272','gmail.com'].join('@');
+    // Post to the form's own action so the inbox address never drifts from the markup.
+    var endpoint=form.getAttribute('action').replace('formsubmit.co/','formsubmit.co/ajax/');
     button.disabled=true;
     button.firstChild.textContent='Sending...';
-    fetch('https://formsubmit.co/ajax/'+inbox,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
-      .then(function(response){
-        if(!response.ok)throw new Error('Request failed');
-        return response.json();
-      })
-      .then(function(){
+    fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      .then(function(response){ return response.json().catch(function(){return {};}).then(function(data){ return {ok:response.ok,data:data}; }); })
+      .then(function(r){
+        if(!r.ok) throw new Error((r.data&&r.data.message)||'Request failed');
         form.reset();
-        formNote.textContent='Thanks. Your request has been sent. I will reply to you.';
-        button.disabled=false;
-        button.firstChild.textContent='Send message';
+        formNote.textContent='Thanks. Your request has been sent. I will reply to the email you entered.';
       })
       .catch(function(){
-        formNote.textContent='Could not send right now. Please try again in a moment.';
+        // Last resort: fall back to a normal form POST (also triggers FormSubmit activation email).
+        formNote.textContent='Sending your request...';
+        form.submit();
+      })
+      .then(function(){
         button.disabled=false;
         button.firstChild.textContent='Send message';
       });
