@@ -175,10 +175,10 @@ img,svg{display:block;max-width:100%}
   display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;
   box-shadow:0 8px 24px -8px var(--halo);flex:none;
 }
-.nav-links{display:none;gap:4px;align-items:center}
-@media(min-width:940px){.nav-links{display:flex}}
-.nav-links a{position:relative;padding:8px 14px;border-radius:99px;font-size:14.5px;font-weight:500;color:var(--tx-2);transition:color .25s,background .25s}
-.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:center;opacity:0;transition:transform .3s cubic-bezier(.22,.7,.3,1),opacity .3s}
+.nav-links{display:none;gap:2px;align-items:center}
+@media(min-width:1180px){.nav-links{display:flex}}
+.nav-links a{position:relative;padding:8px 10px;border-radius:99px;font-size:14px;font-weight:500;color:var(--tx-2);transition:color .25s,background .25s}
+.nav-links a::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:center;opacity:0;transition:transform .3s cubic-bezier(.22,.7,.3,1),opacity .3s}
 .nav-links a:hover{color:var(--tx)}
 .nav-links a:hover::after{transform:scaleX(1);opacity:.65}
 .nav-links a.on{color:var(--a1);background:var(--surface-2)}
@@ -204,9 +204,9 @@ img,svg{display:block;max-width:100%}
 .btn-g:hover{background:var(--surface-2);border-color:var(--stroke-2);transform:translateY(-2px)}
 .btn-sm{padding:9px 17px;font-size:14px}
 .nav-cta{display:none}
-@media(min-width:940px){.nav-cta{display:inline-flex}}
+@media(min-width:1180px){.nav-cta{display:inline-flex}}
 .burger{display:grid}
-@media(min-width:940px){.burger{display:none}}
+@media(min-width:1180px){.burger{display:none}}
 .sheet{
   position:fixed;inset:var(--nav-h) 0 auto;z-index:99;
   background:color-mix(in srgb,var(--bg) 96%,transparent);
@@ -414,13 +414,24 @@ section.blk{padding:72px 0;position:relative;scroll-margin-top:calc(var(--nav-h)
 @media(min-width:720px){.more{grid-template-columns:1fr 1fr}}
 @media(min-width:1040px){.more{grid-template-columns:1fr 1fr 1fr}}
 .mini{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--stroke);background:var(--surface);min-width:0;transition:transform .35s cubic-bezier(.22,.7,.3,1),border-color .35s,box-shadow .35s;transform-style:preserve-3d}
+.mini[hidden]{display:none}
 .mini:hover{transform:perspective(800px) rotateX(6deg) rotateY(-8deg) translateY(-6px);border-color:var(--stroke-2);box-shadow:var(--shadow)}
 .mini img{width:100%;height:220px;object-fit:contain;object-position:center top;display:block;background:#fff}
 .mini-mark{height:158px;display:grid;place-items:center;padding:16px;text-align:center;background:linear-gradient(160deg,var(--surface-2),var(--bg));color:var(--a1);font-family:var(--sans);font-weight:800;font-size:22px;letter-spacing:-.04em}
 .mini .body{padding:14px 16px 16px}
-.mini h3{font-size:16.5px;font-weight:700}
+.mini h3{margin-top:2px;font-size:16.5px;font-weight:700}
+.mini .kind{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tx-3)}
 .mini p{margin-top:6px;font-size:13.5px;color:var(--tx-2);line-height:1.55}
 .mini .where{display:block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--a1)}
+.mini:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+#integrations .mini img{height:180px;object-fit:cover;object-position:center top}
+.ifilters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ifilters button{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--tx-2);background:var(--surface);border:1px solid var(--stroke);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.ifilters button[aria-pressed="true"]{color:#fff;border-color:transparent;background:var(--grad)}
+.ifilters button:hover{border-color:var(--stroke-2);color:var(--tx)}
+.ifilters button[aria-pressed="true"]:hover{color:#fff}
+.ifilters button:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.head .all-work + .all-work{margin-left:18px}
 button.shot-btn{appearance:none;-webkit-appearance:none;display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left;cursor:zoom-in}
 button.proj-media{display:block}
 .shot-hint{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(12,24,22,.72);color:#fff;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.01em;backdrop-filter:blur(10px);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;pointer-events:none}
@@ -726,7 +737,7 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
   <div class="wrap nav-in">
     <a href="#top" class="brand"><span class="brand-mark">MA</span> Muhammad Adil</a>
     <nav class="nav-links" id="navlinks" aria-label="Primary">
-      <a href="#work">Work</a><a href="projects.html">Projects</a><a href="#services">Services</a><a href="#stack">Stack</a>
+      <a href="#work">Work</a><a href="projects.html">Projects</a><a href="#integrations">Integrations</a><a href="#services">Services</a><a href="#stack">Stack</a>
       <a href="#experience">Experience</a><a href="#leadership">Leadership</a><a href="#faq">FAQ</a>
     </nav>
     <div class="nav-act">
@@ -742,7 +753,7 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
 </header>
 
 <div class="sheet" id="sheet">
-  <a href="#work">Work</a><a href="projects.html">Projects</a><a href="#services">Services</a><a href="#stack">Stack</a>
+  <a href="#work">Work</a><a href="projects.html">Projects</a><a href="#integrations">Integrations</a><a href="#services">Services</a><a href="#stack">Stack</a>
   <a href="#experience">Experience</a><a href="#leadership">Leadership</a><a href="#faq">FAQ</a>
   <a href="#contact" class="btn btn-p">Get in touch</a>
 </div>
@@ -820,6 +831,9 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
     <span class="mitem"><i class="mdot"></i>Docker</span><span class="mitem"><i class="mdot"></i>Kubernetes</span>
     <span class="mitem"><i class="mdot"></i>Dyte</span><span class="mitem"><i class="mdot"></i>Twilio</span>
     <span class="mitem"><i class="mdot"></i>WebRTC</span><span class="mitem"><i class="mdot"></i>FFmpeg</span>
+    <span class="mitem"><i class="mdot"></i>Stripe</span><span class="mitem"><i class="mdot"></i>PayPal</span>
+    <span class="mitem"><i class="mdot"></i>OpenAI</span><span class="mitem"><i class="mdot"></i>Gemini</span>
+    <span class="mitem"><i class="mdot"></i>Grok</span>
   </div>
 </div></div></div>
 
@@ -839,6 +853,7 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
       <h2 class="h2">Products I have worked on</h2>
       <p class="sub-h">Church and radio platforms, a US funds site, Islamic home financing, then the Techmate products: windows, real-estate coaching, scripture, and a chef marketplace. Each card says what the product is, what I did, and where to open it.</p>
       <a class="all-work" href="projects.html">Full project list <span aria-hidden="true">→</span></a>
+      <a class="all-work" href="#integrations">Third-party integrations <span aria-hidden="true">→</span></a>
     </div>
 
     <article class="proj rv" id="churchbase">
@@ -1089,20 +1104,8 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
       </div>
     </article>
 
-    <h3 class="more-h" id="calls">Tools inside the calls, and earlier builds</h3>
+    <h3 class="more-h" id="earlier">Earlier builds</h3>
     <div class="more">
-      <a class="mini rv" href="https://docs.dyte.io/" target="_blank" rel="noopener noreferrer">
-        <img src="screenshots/dyte.jpg" alt="Official Dyte docs, live video calls, voice calls and live streaming" width="1400" height="875">
-        <div class="body"><h3>Dyte</h3><p>Live video, voice, streaming, screen share and recording, integrated into Numbers Analyzer.</p><span class="where">docs.dyte.io · inside Numbers Analyzer</span></div>
-      </a>
-      <a class="mini rv" href="https://www.twilio.com/en-us/video" target="_blank" rel="noopener noreferrer">
-        <img src="screenshots/twilio.jpg" alt="Twilio Video, quality video chat" width="1400" height="875">
-        <div class="body"><h3>Twilio Video</h3><p>Web calling integrated beside Dyte, so the same product can place browser calls.</p><span class="where">twilio.com/video · inside Numbers Analyzer</span></div>
-      </a>
-      <a class="mini rv" href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">
-        <img src="screenshots/ffmpeg.jpg" alt="FFmpeg official site, record, convert and stream audio and video" width="1400" height="875">
-        <div class="body"><h3>FFmpeg</h3><p>Recording and stream work around the calls: capture, convert and move audio and video.</p><span class="where">ffmpeg.org · media tooling</span></div>
-      </a>
       <a class="mini rv" href="https://github.com/adilnisar272/User-Management-System" target="_blank" rel="noopener noreferrer">
         <img src="screenshots/github.jpg" alt="User Management System repository on GitHub" width="1400" height="875">
         <div class="body"><h3>User Management System</h3><p>A public Laravel 11 app: groups, user permissions, and unit and department assignments. MIT licensed.</p><span class="where">GitHub · Laravel 11</span></div>
@@ -1110,6 +1113,78 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
       <a class="mini rv" href="projects.html">
         <div class="mini-mark">Earlier</div>
         <div class="body"><h3>DEEN.PK, C-Basket, SHAOUR</h3><p>DEEN.PK, an Islamic app with prayer times and Qibla. C-Basket, a UAE grocery store on Laravel with Stripe. SHAOUR, online tuition between students and teachers.</p><span class="where">2019 – 2020</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="blk" id="integrations">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Platforms</div>
+      <h2 class="h2">Third-party integrations</h2>
+      <p class="sub-h">Twilio, Dyte and the tools below are not products I built. They are platforms I connect to a product: payment gateways, language models, and video calling. Each image is that company’s own homepage. Dyte, Twilio and FFmpeg are the ones inside Numbers Analyzer. Stripe is the checkout on C-Basket. The others are the same kind of integration.</p>
+    </div>
+    <div class="ifilters" role="group" aria-label="Filter integrations">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="pay" aria-pressed="false">Payments</button>
+      <button type="button" data-filter="llm" aria-pressed="false">Language models</button>
+      <button type="button" data-filter="video" aria-pressed="false">Video and calls</button>
+      <button type="button" data-filter="cloud" aria-pressed="false">Cloud and CRM</button>
+    </div>
+    <div class="more" id="igrid">
+      <a class="mini rv" data-cat="pay" href="https://stripe.com/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/stripe.jpg" alt="Stripe homepage, financial infrastructure to accept payments" width="1400" height="875">
+        <div class="body"><span class="kind">Payments</span><h3>Stripe</h3><p>Card payments and billing. Used on C-Basket, and the same checkout on other stores.</p><span class="where">stripe.com · C-Basket and other checkouts</span></div>
+      </a>
+      <a class="mini rv" data-cat="pay" href="https://www.paypal.com/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/paypal.jpg" alt="PayPal homepage, Shine all season with PayPal" width="1400" height="760">
+        <div class="body"><span class="kind">Payments</span><h3>PayPal</h3><p>Checkout and payouts when a store needs PayPal beside the card payment.</p><span class="where">paypal.com · checkout</span></div>
+      </a>
+      <a class="mini rv" data-cat="pay" href="https://www.paysafe.com/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/paysafe.jpg" alt="Paysafe homepage, payments built for modern merchants" width="1400" height="875">
+        <div class="body"><span class="kind">Payments</span><h3>Paysafe</h3><p>Card and wallet payments through Paysafe, on the same checkout path as Stripe.</p><span class="where">paysafe.com · payments</span></div>
+      </a>
+      <a class="mini rv" data-cat="llm" href="https://openai.com/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/openai.jpg" alt="OpenAI homepage, What can I help with" width="1400" height="875">
+        <div class="body"><span class="kind">Language models</span><h3>OpenAI</h3><p>Chat, tools and embeddings inside a product, including the API behind a feature rather than a separate chat window.</p><span class="where">openai.com · language models</span></div>
+      </a>
+      <a class="mini rv" data-cat="llm" href="https://deepmind.google/models/gemini/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/gemini.jpg" alt="Gemini homepage on Google DeepMind, Gemini 4" width="1400" height="875">
+        <div class="body"><span class="kind">Language models</span><h3>Gemini</h3><p>Google’s Gemini models on the same kind of product feature: prompts, tools and answers inside the app.</p><span class="where">deepmind.google · Gemini</span></div>
+      </a>
+      <a class="mini rv" data-cat="llm" href="https://x.ai/grok" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/grok.jpg" alt="Grok homepage, Go further with Grok" width="1400" height="680">
+        <div class="body"><span class="kind">Language models</span><h3>Grok</h3><p>xAI’s Grok when the product calls that API for chat, code or a teammate-style assistant.</p><span class="where">x.ai/grok · language models</span></div>
+      </a>
+      <a class="mini rv" data-cat="video" href="https://docs.dyte.io/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/dyte.jpg" alt="Official Dyte docs, live video calls, voice calls and live streaming" width="1400" height="875">
+        <div class="body"><span class="kind">Video and calls</span><h3>Dyte</h3><p>Live video, voice, streaming, screen share and recording, integrated into Numbers Analyzer.</p><span class="where">docs.dyte.io · inside Numbers Analyzer</span></div>
+      </a>
+      <a class="mini rv" data-cat="video" href="https://www.twilio.com/en-us/video" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/twilio.jpg" alt="Twilio Video, quality video chat" width="1400" height="875">
+        <div class="body"><span class="kind">Video and calls</span><h3>Twilio Video</h3><p>Web calling integrated beside Dyte, so the same product can place browser calls.</p><span class="where">twilio.com/video · inside Numbers Analyzer</span></div>
+      </a>
+      <a class="mini rv" data-cat="video" href="https://www.agora.io/en/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/agora.jpg" alt="Agora homepage, human-to-human real-time video" width="1400" height="875">
+        <div class="body"><span class="kind">Video and calls</span><h3>Agora</h3><p>Real-time video and voice. The same class of calling SDK as Twilio, for browser calls and live rooms.</p><span class="where">agora.io · video and voice</span></div>
+      </a>
+      <a class="mini rv" data-cat="video" href="https://www.daily.co/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/daily.jpg" alt="Daily homepage, realtime voice, video, and AI" width="1400" height="875">
+        <div class="body"><span class="kind">Video and calls</span><h3>Daily</h3><p>Browser calls and live video on Daily’s WebRTC network, dropped into a product the way Dyte is.</p><span class="where">daily.co · video and voice</span></div>
+      </a>
+      <a class="mini rv" data-cat="video" href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/ffmpeg.jpg" alt="FFmpeg official site, record, convert and stream audio and video" width="1400" height="875">
+        <div class="body"><span class="kind">Video and calls</span><h3>FFmpeg</h3><p>Recording and stream work around the calls: capture, convert and move audio and video.</p><span class="where">ffmpeg.org · inside Numbers Analyzer</span></div>
+      </a>
+      <a class="mini rv" data-cat="cloud" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/aws.jpg" alt="Amazon Web Services homepage, the future of cloud and AI" width="1400" height="875">
+        <div class="body"><span class="kind">Cloud and CRM</span><h3>AWS</h3><p>S3, Lambda, CloudFront and the rest of the infrastructure these products run on.</p><span class="where">aws.amazon.com · Computan and Techmate</span></div>
+      </a>
+      <a class="mini rv" data-cat="cloud" href="https://www.hubspot.com/" target="_blank" rel="noopener noreferrer">
+        <img src="screenshots/hubspot.jpg" alt="HubSpot homepage, customer platform for marketing, sales and service" width="1400" height="875">
+        <div class="body"><span class="kind">Cloud and CRM</span><h3>HubSpot</h3><p>A HubSpot sync from S3, from the Computan role, so product data could land in the CRM.</p><span class="where">hubspot.com · CRM sync</span></div>
       </a>
     </div>
   </div>
@@ -1152,7 +1227,7 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
         <div class="spot-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
         <h3>E-commerce and payments</h3>
         <p>Checkout on stores such as C-Basket. Card payments through Stripe, wallets through Apple Pay and Google Pay, and gateways such as PayPal, PayFast, Paysafe, Braintree and Adyen.</p>
-        <div class="tags"><span class="tag">Stripe</span><span class="tag">Apple Pay</span><span class="tag">Google Pay</span><span class="tag">PayPal</span><span class="tag">PayFast</span><span class="tag">Paysafe</span></div>
+        <div class="tags"><span class="tag">Stripe</span><span class="tag">PayPal</span><span class="tag">Paysafe</span><span class="tag">Apple Pay</span><span class="tag">Google Pay</span><span class="tag">PayFast</span></div>
       </div>
       <div class="spot">
         <div class="spot-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path d="M4 8.5V7a2 2 0 0 1 2-2h2.5M15.5 5H18a2 2 0 0 1 2 2v1.5M20 15.5V17a2 2 0 0 1-2 2h-1.5M8.5 19H6a2 2 0 0 1-2-2v-1.5"/></svg></div>
@@ -1164,7 +1239,7 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
         <div class="spot-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/></svg></div>
         <h3>AI integrations and LLMs</h3>
         <p>AI integrations inside products, LLM training and fine-tuning, retrieval-augmented generation, prompt design, and the machine-learning and data-science work around them.</p>
-        <div class="tags"><span class="tag">OpenAI</span><span class="tag">LangChain</span><span class="tag">Hugging Face</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span></div>
+        <div class="tags"><span class="tag">OpenAI</span><span class="tag">Gemini</span><span class="tag">Grok</span><span class="tag">LangChain</span><span class="tag">Hugging Face</span></div>
       </div>
     </div>
   </div>
@@ -1185,8 +1260,8 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
         <ul class="pills"><li>MERN</li><li>MEAN</li><li>MEVN</li><li>PERN</li><li>LAMP</li><li>LEMP</li><li>JAMstack</li><li>Laravel + Vue</li><li>Next.js</li><li>T3</li><li>NestJS</li><li>Django</li><li>Spring Boot</li><li>.NET</li></ul>
       </article>
       <article class="lane lane-calls rv">
-        <div class="lane-top"><div><div class="lane-k">Live</div><h3>Calls, video and chat</h3><p>Browser calls, streaming, screen share and a team chat.</p></div><span class="lane-n">13</span></div>
-        <ul class="pills"><li>Dyte</li><li>Twilio</li><li>Twilio Video</li><li>WebRTC</li><li>FFmpeg</li><li>Live streaming</li><li>Video calls</li><li>Web calling</li><li>Screen share</li><li>Screen recording</li><li>File share</li><li>In-app chat</li><li>Role-play sessions</li></ul>
+        <div class="lane-top"><div><div class="lane-k">Live</div><h3>Calls, video and chat</h3><p>Browser calls, streaming, screen share and a team chat.</p></div><span class="lane-n">15</span></div>
+        <ul class="pills"><li>Dyte</li><li>Twilio</li><li>Twilio Video</li><li>Agora</li><li>Daily</li><li>WebRTC</li><li>FFmpeg</li><li>Live streaming</li><li>Video calls</li><li>Web calling</li><li>Screen share</li><li>Screen recording</li><li>File share</li><li>In-app chat</li><li>Role-play sessions</li></ul>
       </article>
       <article class="lane lane-front rv">
         <div class="lane-top"><div><div class="lane-k">02</div><h3>Frontend</h3><p>Interfaces, component systems and the language under them.</p></div><span class="lane-n">15</span></div>
@@ -1197,8 +1272,8 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
         <ul class="pills"><li>Node.js</li><li>Express</li><li>NestJS</li><li>PHP</li><li>Laravel</li><li>CodeIgniter</li><li>Symfony</li><li>Python</li><li>Django</li><li>FastAPI</li><li>Flask</li><li>Java</li><li>Spring Boot</li><li>C#</li><li>ASP.NET</li><li>Go</li><li>Ruby on Rails</li><li>GraphQL</li><li>REST APIs</li><li>WordPress</li></ul>
       </article>
       <article class="lane lane-ai rv">
-        <div class="lane-top"><div><div class="lane-k">04</div><h3>AI, LLMs and data science</h3><p>Models inside the product, not a slide about AI.</p></div><span class="lane-n">18</span></div>
-        <ul class="pills"><li>AI integrations</li><li>LLM training</li><li>Fine-tuning</li><li>RAG</li><li>Prompt engineering</li><li>OpenAI</li><li>LangChain</li><li>Hugging Face</li><li>Embeddings</li><li>Vector databases</li><li>NLP</li><li>Machine learning</li><li>Deep learning</li><li>PyTorch</li><li>TensorFlow</li><li>Data science</li><li>Pandas</li><li>NumPy</li></ul>
+        <div class="lane-top"><div><div class="lane-k">04</div><h3>AI, LLMs and data science</h3><p>Models inside the product, not a slide about AI.</p></div><span class="lane-n">20</span></div>
+        <ul class="pills"><li>AI integrations</li><li>LLM training</li><li>Fine-tuning</li><li>RAG</li><li>Prompt engineering</li><li>OpenAI</li><li>Gemini</li><li>Grok</li><li>LangChain</li><li>Hugging Face</li><li>Embeddings</li><li>Vector databases</li><li>NLP</li><li>Machine learning</li><li>Deep learning</li><li>PyTorch</li><li>TensorFlow</li><li>Data science</li><li>Pandas</li><li>NumPy</li></ul>
       </article>
       <article class="lane lane-data rv">
         <div class="lane-top"><div><div class="lane-k">05</div><h3>Data and big data</h3><p>The stores, the search, and the pipelines between them.</p></div><span class="lane-n">14</span></div>
@@ -1570,7 +1645,7 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
 <footer>
   <div class="wrap foot">
     <address>© 2026 Muhammad Adil · Senior Full-Stack Developer · Available worldwide</address>
-    <nav class="foot-links" aria-label="Footer"><a href="#work">Work</a><a href="projects.html">Projects</a><a href="#stack">Stack</a><a href="#experience">Experience</a><a href="#leadership">Leadership</a><a href="#reviews">Recommendations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="legal.html">Disclaimer, privacy and terms</a></nav>
+    <nav class="foot-links" aria-label="Footer"><a href="#work">Work</a><a href="projects.html">Projects</a><a href="#integrations">Integrations</a><a href="#stack">Stack</a><a href="#experience">Experience</a><a href="#leadership">Leadership</a><a href="#reviews">Recommendations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="legal.html">Disclaimer, privacy and terms</a></nav>
   </div>
 </footer>
 
@@ -1922,6 +1997,19 @@ footer{border-top:1px solid var(--stroke);padding:36px 0;margin-top:20px}
       });
   });
 
+})();
+</script>
+<script>
+(function(){
+  var root=document.getElementById('integrations');
+  if(!root) return;
+  var buttons=[].slice.call(root.querySelectorAll('.ifilters button'));
+  var cards=[].slice.call(root.querySelectorAll('[data-cat]'));
+  function apply(key){
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter')===key ? 'true' : 'false'); });
+    cards.forEach(function(card){ card.hidden = key!=='all' && card.getAttribute('data-cat')!==key; });
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ apply(b.getAttribute('data-filter')); }); });
 })();
 </script>
 </body>
